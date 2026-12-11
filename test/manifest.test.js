@@ -7,7 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { DEVICE_BLUEPRINTS, SCENE_TRIGGER_KEYS } from '../src/devices/index.js';
+import { SCENE_TRIGGER_KEYS } from '../src/devices/index.js';
 import { SCENE_ACTIONS } from '../src/scenes.js';
 import { WIDGETS } from '../src/widgets.js';
 import { DEFAULT_CONFIG } from '../src/config.js';
@@ -29,8 +29,8 @@ const allFields = [
   ...(manifest.widgets ?? []).flatMap((widget) => widget.settings ?? []),
 ];
 
-// Actions registered outside the blueprints (see index.js).
-const REGISTRY_LEVEL_ACTIONS = ['identify'];
+// Manifest actions registered with gladys.onAction in index.js.
+const REGISTERED_ACTIONS = ['test_connection'];
 
 // Manifest fields older Gladys releases reject as unknown, with the first
 // release accepting them. The store validator refuses a manifest whose
@@ -58,10 +58,7 @@ function isAtLeast(version, required) {
 }
 
 test('every manifest action has a registered handler', () => {
-  const handled = new Set([
-    ...DEVICE_BLUEPRINTS.flatMap((bp) => Object.keys(bp.actions ?? {})),
-    ...REGISTRY_LEVEL_ACTIONS,
-  ]);
+  const handled = new Set(REGISTERED_ACTIONS);
   for (const action of manifest.actions ?? []) {
     assert.ok(handled.has(action.key), `manifest action "${action.key}" has no handler`);
   }
@@ -201,4 +198,46 @@ test('field placeholders are multi-language objects', () => {
     assert.equal(typeof field.placeholder, 'object', `field "${field.key}": placeholder`);
     assert.ok(field.placeholder.en, `field "${field.key}": placeholder needs an English text`);
   }
+});
+
+const LANGUAGES = ['en', 'fr', 'de', 'es'];
+
+// Every multi-language object of the manifest (label, description, placeholder,
+// options...): an object whose keys are language codes.
+function collectTexts(node, path, found = []) {
+  if (node && typeof node === 'object' && !Array.isArray(node)) {
+    if ('en' in node) {
+      found.push([path, node]);
+    } else {
+      for (const [key, value] of Object.entries(node)) {
+        collectTexts(value, `${path}.${key}`, found);
+      }
+    }
+  } else if (Array.isArray(node)) {
+    node.forEach((value, i) => collectTexts(value, `${path}[${i}]`, found));
+  }
+  return found;
+}
+
+test('every multi-language text of the manifest is in en, fr, de and es', () => {
+  const texts = collectTexts(manifest, 'manifest');
+  assert.ok(texts.length > 20, 'the manifest has many texts');
+  for (const [path, text] of texts) {
+    for (const lang of LANGUAGES) {
+      assert.ok(
+        typeof text[lang] === 'string' && text[lang].length > 0,
+        `${path}.${lang} is missing`,
+      );
+    }
+  }
+});
+
+test('the integration only uses the Rinnai cloud', () => {
+  // Rinnai's Wi-Fi module has no local API: declaring "local" would make Gladys
+  // show a "prefer local" choice the code does not honor.
+  assert.deepEqual(manifest.transports, ['cloud']);
+});
+
+test('the account password is a secret field', () => {
+  assert.equal(manifest.config_schema.find((f) => f.key === 'password').type, 'secret');
 });

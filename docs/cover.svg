@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b3121f"/>
+      <stop offset="1" stop-color="#5e0a12"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff7a18"/>
+      <stop offset="1" stop-color="#ffd23f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- water heater tank -->
+  <rect x="90" y="110" width="170" height="300" rx="28" fill="#f4f4f6"/>
+  <rect x="90" y="110" width="170" height="40" rx="20" fill="#d9d9df"/>
+  <circle cx="175" cy="200" r="26" fill="#2b2b33"/>
+  <circle cx="175" cy="200" r="16" fill="#ffffff"/>
+  <path d="M175 340c-22-22-26-40-10-62 4 12 12 18 18 20-2-14 4-26 14-36 2 24 22 38 14 60-6 16-22 26-36 18z" fill="url(#flame)"/>
+  <rect x="120" y="410" width="20" height="26" fill="#8a8a93"/>
+  <rect x="210" y="410" width="20" height="26" fill="#8a8a93"/>
+  <!-- pipes and water drop -->
+  <path d="M260 150h60v-40" fill="none" stroke="#f4f4f6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M260 380h60" fill="none" stroke="#f4f4f6" stroke-width="14" stroke-linecap="round"/>
+  <path d="M400 180c-30 44-46 70-46 94a46 46 0 0 0 92 0c0-24-16-50-46-94z" fill="#7fd0ff"/>
+  <text x="330" y="140" font-family="Helvetica, Arial, sans-serif" font-size="120" font-weight="700" fill="#ffffff" letter-spacing="2">Rinnai</text>
+  <text x="334" y="204" font-family="Helvetica, Arial, sans-serif" font-size="34" fill="#ffd9dc">Wi-Fi water heaters</text>
+  <text x="334" y="460" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#ffd9dc">Temperature · Setpoint · Recirculation</text>
+  <text x="334" y="500" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#ffffff" opacity="0.8">for Gladys Assistant</text>
+</svg>
