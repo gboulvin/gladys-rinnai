@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-24
+
 ### Security
 
 - Runtime dependency `ws` updated to 8.23.4 (GHSA-37g9-w4hg-h9qr: memory exhaustion through unbounded automatic pong replies).
@@ -31,5 +33,6 @@ the notes of the version's GitHub Release.
 
 - The template demo devices (weather station, plug, light, switch, motion sensor, camera), the Open-Meteo example and their tests.
 
-[Unreleased]: https://github.com/gboulvin/gladys-rinnai/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/gboulvin/gladys-rinnai/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/gboulvin/gladys-rinnai/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/gboulvin/gladys-rinnai/releases/tag/v1.1.0
